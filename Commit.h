@@ -1,27 +1,29 @@
 #pragma once
 #include <string>
+#include <unordered_map>
 
-class Commit{
-    private:
-        std::string commitId; 
-        std::string commitMsg;
-        std::string fileBlob;
-        std::string date;
-        std::string time;
-    public:
-    // Ye constructor declaration hai -_-
-        Commit(std::string commitId, std::string commitMsg, std::string fileBlob, std::string date, std::string time);
-        //Ye getter function declarations hein. -_-
-        std::string getCommitId();
-        std::string getCommitMsg();
-        std::string getFileBlob();
-        std::string getDate();
-        std::string getTime();
+class Commit {
+private:
+    std::string commitId; 
+    std::string parentCommitId;
+    std::string commitMsg;
+    std::unordered_map<std::string, std::string> fileBlob;
+    std::string date;
+    std::string time;
 
-        //Ye setter function declarations hein. -_-
-        std::string setCommitId();
-        std::string setCommitMsg();
-        std::string setFileBlob();
-        std::string setDate();
-        std::string setTime();
+public:
+    // Constructor declaration
+    Commit(std::string commitId, std::string parentCommitId, std::string commitMsg, 
+        std::unordered_map<std::string, std::string> fileBlob, std::string date, std::string time);
+    
+    // Getter function declarations (marked const)
+    std::string getCommitId() const;
+    std::string getParentCommitId() const;
+    std::string getCommitMsg() const;
+    std::unordered_map<std::string, std::string> getFileBlob() const;
+    std::string getDate() const;
+    std::string getTime() const;
+
+    std::string serialize() const;
+    static Commit deserialize(const std::string& commitId, const std::string& rawFileData);
 };
